@@ -24,16 +24,16 @@ int bubble_sort(int *arr, int size) {
 }
 
 int main(void) {
-    FILE *inp = NULL;
-    FILE *outp = NULL;
+    FILE *inp;
+    FILE *outp;
     int M, N, size;
     int sub_size = 0;
     int sub_idx = 0;
     long long sum = 0;
     double delta, average;
-    int *arr = NULL;
-    int *sub_arr = NULL;
-    int *idx_arr = NULL;
+    int *arr;
+    int *sub_arr;
+    int *idx_arr;
 
     inp = fopen("input.txt", "r");
     if (inp == NULL) return -1;
