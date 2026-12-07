@@ -4,7 +4,7 @@
 int num_of_unit(int number) {
     unsigned int u_number = (unsigned int)number;
     int count = 0;
-    for (size_t i = 0; i < sizeof(int) * 8; i++) {
+    for (size_t i = 0; i < sizeof(unsigned int) * 8; i++) {
         if ((u_number >> i) & 1) count++;
     }
     return count;
