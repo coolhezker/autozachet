@@ -23,11 +23,9 @@ int replace_num(int *begin, int *end, int number) {
 int main(void) {
     FILE* inp;
     FILE* outp;
-    int M, size, begin, end, term;
+    int M, size, begin, end;
     int count_wtf = 0;
     long long int sum = 0;
-    unsigned int u_val;
-    double average;
     int *arr;
 
     inp = fopen("input.txt", "r");
@@ -60,8 +58,6 @@ int main(void) {
     }
     fclose(inp);
 
-    average = (double)sum / size;
-
     for (int i = 0; i < size; i++) {
         if (M >= 0 && llabs((long long)arr[i] * size - sum) <= (long long)M * size)
             count_wtf++;
@@ -71,9 +67,9 @@ int main(void) {
         int parity_i = (num_of_unit(arr[i]) & 1) == (M & 1);
         int parity_next = (num_of_unit(arr[i + 1]) & 1) == (M & 1);
 
-        if (parity_i && parity_next && (double)arr[i] > (double)arr[i + 1] / 2.0) {
+        if (parity_i && parity_next && (long long int)arr[i] * 2 > arr[i + 1]) {
             begin = i;
-            while (i < size - 1 && ((num_of_unit(arr[i + 1]) & 1) == (M & 1)) && (double)arr[i] > (double)arr[i + 1] / 2.0) {
+            while (i < size - 1 && ((num_of_unit(arr[i + 1]) & 1) == (M & 1)) && (long long int)arr[i] * 2 > arr[i + 1]) {
                 i++;
             }
             end = i;
