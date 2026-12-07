@@ -14,11 +14,18 @@ int main(void) {
     inp = fopen("input.txt", "r");
     if (inp == NULL) return -1;
 
-    if (fscanf(inp, "%d %d %d", &M, &N, &size) != 3 || N == 0 || size <= 0) {
+    if (fscanf(inp, "%d %d %d", &M, &N, &size) != 3 || N == 0 || size < 0) {
         fclose(inp);
         return -1;
     }
-
+    if (size == 0) {
+        fclose(inp);
+        outp = fopen("output.txt", "w");
+        if (outp == NULL) return -1;
+        fclose(outp);
+        return 0;
+    }
+    
     arr = (int *)malloc(size * sizeof(int));
     if (arr == NULL) {
         fclose(inp);

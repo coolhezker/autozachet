@@ -42,6 +42,13 @@ int main(void) {
         fclose(inp);
         return -1;
     }
+    if (size == 0) {
+        fclose(inp);
+        outp = fopen("output.txt", "w");
+        if (outp == NULL) return -1;
+        fclose(outp);
+        return 0;
+    }
 
     arr = (int *)malloc(size * sizeof(int));
     if (arr == NULL) {

@@ -40,6 +40,7 @@ int main(void) {
         fclose(outp);
         return 0;
     }
+    
     arr = (int *)malloc(size * sizeof(int));
     if (arr == NULL) {
         fclose(inp);
