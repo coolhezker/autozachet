@@ -25,7 +25,7 @@ int main(void) {
         fclose(outp);
         return 0;
     }
-    
+
     arr = (int *)malloc(size * sizeof(int));
     if (arr == NULL) {
         fclose(inp);
@@ -47,7 +47,7 @@ int main(void) {
     prev = arr[0];
     for (int i = 1; i < size - 1; i++) {
         cur = arr[i];
-        if (fabs((double)arr[i] - delta) < 1e-9) {
+        if ((long long)cur * size * N == sum * M) {
             arr[i] = (int)(floor(((double)prev + (double)arr[i + 1]) / 2.0)); // или без floor, непонятно
         }
         prev = cur;
