@@ -12,7 +12,7 @@ int num_of_inversions(int *begin, int *end, int M, int N) {
     if (begin == end) return 0;
     coef = M / N;
     for (int ptr = 1; begin + ptr < end; ptr++) {
-        if (is_in_segment(*(begin + ptr), M, N) && ((*(begin + ptr)) < (long long int)coef * (*begin))) count++;
+        if (((*(begin + ptr)) < (long long int)coef * (*begin))) count++;
     }
     return count;
 }
